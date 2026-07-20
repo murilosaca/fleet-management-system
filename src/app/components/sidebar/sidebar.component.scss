@@ -1,0 +1,52 @@
+@import '../../../../styles.scss';
+
+.sidebar {
+  width: 260px; // Ligeiramente mais largo
+  min-width: 220px;
+  background-color: darken($background-dark, 3%); // Tom um pouco mais escuro que o navbar
+  color: $text-color-white;
+  padding: $spacing-md 0;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1); // Sombra mais sutil à direita
+  height: calc(100vh - 60px); // Ajusta para a altura do navbar
+  overflow-y: auto; // Rolagem para menu grande
+  position: sticky; // Fixa ao rolar o conteúdo
+  top: 60px; // Começa abaixo do navbar
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 2px; // Espaçamento pequeno entre itens
+
+      a {
+        display: flex; // Para alinhar ícones se houver
+        align-items: center;
+        padding: 14px $spacing-md; // Mais padding vertical
+        text-decoration: none;
+        color: lighten($text-color-white, 15%); // Texto um pouco mais claro
+        font-size: 1em;
+        transition: background-color 0.3s ease, color 0.3s ease, border-left-color 0.3s ease;
+
+        &:hover {
+          background-color: lighten($background-dark, 5%);
+          color: $text-color-white;
+        }
+
+        &.active-link {
+          background-color: $primary-color; // Destaque primário
+          color: $text-color-white;
+          font-weight: 600;
+          border-left: 5px solid $accent-color; // Linha de destaque
+          padding-left: calc(#{$spacing-md} - 5px); // Ajusta padding por causa da borda
+        }
+
+        i { // Se usar Font Awesome ou ícones
+          margin-right: 10px;
+          font-size: 1.1em;
+        }
+      }
+    }
+  }
+}

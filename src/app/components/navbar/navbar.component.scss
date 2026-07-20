@@ -1,0 +1,54 @@
+@import '../../../../styles.scss';
+
+.navbar {
+  background-color: $background-dark; // Cor de fundo escura
+  color: $text-color-white;
+  padding: $spacing-sm $spacing-md; // Padding menor
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: $shadow-medium; // Sombra mais proeminente
+  min-height: 60px; // Altura mínima consistente
+  z-index: 1000; // Garante que fique acima de outros elementos
+  position: sticky; // Mantém no topo ao rolar
+  top: 0; // Fixa no topo
+  width: 100%;
+
+  .navbar-brand .logo {
+    color: $text-color-white;
+    text-decoration: none;
+    font-size: 1.6em; // Um pouco maior
+    font-weight: 700; // Mais bold
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $secondary-color; // Cor de destaque no hover
+    }
+  }
+
+  .navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+
+    .welcome-message {
+      font-size: 0.95em;
+      color: lighten($text-color-white, 10%); // Texto levemente mais claro
+      margin-right: $spacing-sm;
+    }
+
+    .logout-button {
+      @extend button; // Herda estilos do botão base
+      background-color: $error-color; // Botão de logout é perigo
+      padding: 8px 15px; // Um pouco menor para o navbar
+      font-size: 0.9em;
+      box-shadow: none; // Remover sombra para um look mais plano no navbar
+
+      &:hover {
+        background-color: darken($error-color, 10%);
+        transform: none; // Sem efeito de levantamento para este
+      }
+    }
+  }
+}

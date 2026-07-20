@@ -1,0 +1,40 @@
+@import '../../../../styles.scss';
+
+.solicitar-ocorrencia-container {
+  padding: $spacing-md;
+  background-color: $text-color-white;
+  border-radius: $border-radius-base;
+  box-shadow: $shadow-light;
+  max-width: 650px; // Um pouco mais largo
+  margin: $spacing-md auto;
+
+  h2 {
+    color: $primary-color;
+    margin-bottom: $spacing-lg;
+    text-align: center;
+    font-size: 2em;
+    font-weight: 700;
+  }
+
+  .form-group {
+    label {
+      color: $text-color-dark;
+    }
+
+    select, textarea {
+      padding: 12px 15px;
+      border-radius: $border-radius-sm;
+    }
+
+    textarea {
+      min-height: 120px; // Mais espaço para descrição
+    }
+  }
+
+  button[type="submit"] {
+    @extend button;
+    padding: 15px;
+    font-size: 1.1em;
+    border-radius: $border-radius-base;
+  }
+}

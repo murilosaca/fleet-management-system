@@ -1,0 +1,77 @@
+@import '../../../../styles.scss';
+
+.gerenciar-motoristas-container {
+  padding: $spacing-md;
+  background-color: $background-light;
+
+  h2 {
+    color: $primary-color;
+    margin-bottom: $spacing-lg;
+    text-align: center;
+    font-size: 2em;
+    font-weight: 700;
+  }
+
+  .add-button {
+    @extend button;
+    background-color: $success-color;
+    padding: 10px 18px;
+    font-size: 1em;
+    border-radius: $border-radius-base;
+    margin-bottom: $spacing-md;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    i { // Estilo para ícones (se usar Font Awesome)
+      font-size: 1.1em;
+    }
+  }
+
+  .motoristas-list {
+    background-color: $text-color-white;
+    padding: $spacing-md;
+    border-radius: $border-radius-base;
+    box-shadow: $shadow-light;
+    overflow-x: auto;
+
+    table {
+      th, td {
+        padding: 15px;
+      }
+
+      th {
+        background-color: lighten($background-medium, 2%);
+      }
+
+      .status-badge {
+        // Já definido em styles.scss e é importado aqui
+      }
+
+      .action-button {
+        @extend button;
+        padding: 8px 12px;
+        font-size: 0.9em;
+        border-radius: $border-radius-sm;
+        box-shadow: none;
+
+        &:hover {
+          transform: none;
+        }
+
+        &.primary {
+          background-color: $secondary-color; // Azul claro para editar
+          &:hover { background-color: darken($secondary-color, 10%); }
+        }
+        &.danger {
+          background-color: $error-color;
+          &:hover { background-color: darken($error-color, 10%); }
+        }
+        &.success {
+          background-color: $success-color;
+          &:hover { background-color: darken($success-color, 10%); }
+        }
+      }
+    }
+  }
+}

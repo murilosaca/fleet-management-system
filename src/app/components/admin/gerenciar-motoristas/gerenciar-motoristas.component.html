@@ -1,0 +1,48 @@
+<div class="gerenciar-motoristas-container">
+  <h2>Gerenciar Motoristas</h2>
+
+  <button class="add-button" routerLink="/admin/cadastrar-motorista">
+    <i class="fas fa-plus"></i> Novo Motorista
+  </button>
+
+  <div *ngIf="loading" class="loading-message">Carregando motoristas...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+
+  <div *ngIf="!loading && !error && motoristas.length === 0" class="no-data-message">
+    Nenhum motorista cadastrado.
+  </div>
+
+  <div *ngIf="motoristas.length > 0" class="motoristas-list">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome Completo</th>
+          <th>CPF</th>
+          <th>E-mail</th>
+          <th>Telefone</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let motorista of motoristas">
+          <td>{{ motorista.nomeCompleto }}</td>
+          <td>{{ motorista.cpf }}</td>
+          <td>{{ motorista.email }}</td>
+          <td>{{ motorista.telefone }}</td>
+          <td><span class="status-badge" [class]="getStatusClass(motorista.status)">{{ motorista.status }}</span></td>
+          <td>
+            <button class="action-button primary" (click)="editarMotorista(motorista.id!)">Editar</button>
+            <button class="action-button"
+                    [ngClass]="motorista.status === 'ATIVO' ? 'danger' : 'success'"
+                    (click)="toggleMotoristaStatus(motorista)"
+                    [disabled]="isToggleDisabled(motorista)">
+              {{ motorista.status === 'ATIVO' ? 'Inativar' : 'Ativar' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

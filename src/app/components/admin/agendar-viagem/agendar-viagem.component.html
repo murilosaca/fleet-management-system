@@ -1,0 +1,63 @@
+<div class="agendar-viagem-container">
+  <h2>Agendar Nova Viagem</h2>
+
+  <div *ngIf="loading" class="loading-message">Carregando veículos e motoristas...</div>
+  <div *ngIf="errorMessage && !loading" class="error-message">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+
+  <form *ngIf="!loading && !errorMessage" [formGroup]="agendamentoForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="veiculoId">Veículo:</label>
+      <select id="veiculoId" formControlName="veiculoId">
+        <option value="" disabled>Selecione um veículo</option>
+        <option *ngFor="let veiculo of veiculos" [value]="veiculo.id">
+          {{ veiculo.modelo }} ({{ veiculo.placa }}) - KM Atual: {{ veiculo.quilometragemAtual }}
+        </option>
+      </select>
+      <div *ngIf="agendamentoForm.get('veiculoId')?.invalid && (agendamentoForm.get('veiculoId')?.dirty || agendamentoForm.get('veiculoId')?.touched)" class="validation-error">
+        Veículo é obrigatório.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="motoristaId">Motorista:</label>
+      <select id="motoristaId" formControlName="motoristaId">
+        <option value="" disabled>Selecione um motorista</option>
+        <option *ngFor="let motorista of motoristas" [value]="motorista.id">
+          {{ motorista.nomeCompleto }} ({{ motorista.email }})
+        </option>
+      </select>
+      <div *ngIf="agendamentoForm.get('motoristaId')?.invalid && (agendamentoForm.get('motoristaId')?.dirty || agendamentoForm.get('motoristaId')?.touched)" class="validation-error">
+        Motorista é obrigatório.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dataHoraSaida">Data e Hora de Saída:</label>
+      <input type="datetime-local" id="dataHoraSaida" formControlName="dataHoraSaida">
+      <div *ngIf="agendamentoForm.get('dataHoraSaida')?.invalid && (agendamentoForm.get('dataHoraSaida')?.dirty || agendamentoForm.get('dataHoraSaida')?.touched)" class="validation-error">
+        Data e Hora de Saída são obrigatórios.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="destino">Destino:</label>
+      <input type="text" id="destino" formControlName="destino" placeholder="Ex: Av. Paulista, 1000 - São Paulo">
+      <div *ngIf="agendamentoForm.get('destino')?.invalid && (agendamentoForm.get('destino')?.dirty || agendamentoForm.get('destino')?.touched)" class="validation-error">
+        Destino é obrigatório.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="justificativa">Justificativa:</label>
+      <textarea id="justificativa" formControlName="justificativa" rows="3" placeholder="Motivo da viagem..."></textarea>
+      <div *ngIf="agendamentoForm.get('justificativa')?.invalid && (agendamentoForm.get('justificativa')?.dirty || agendamentoForm.get('justificativa')?.touched)" class="validation-error">
+        Justificativa é obrigatória.
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="agendamentoForm.invalid || loadingSubmit">
+      {{ loadingSubmit ? 'Agendando...' : 'Agendar Viagem' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,76 @@
+<div class="dashboard-admin-container">
+  <h2>Visão Geral dos Agendamentos</h2>
+
+  <div class="filters-container">
+    <form [formGroup]="filterForm">
+      <div class="form-group">
+        <label for="periodoInicio">Período Início:</label>
+        <input type="date" id="periodoInicio" formControlName="periodoInicio">
+      </div>
+      <div class="form-group">
+        <label for="periodoFim">Período Fim:</label>
+        <input type="date" id="periodoFim" formControlName="periodoFim">
+      </div>
+      <div class="form-group">
+        <label for="motoristaId">Motorista:</label>
+        <select id="motoristaId" formControlName="motoristaId">
+          <option value="">Todos os Motoristas</option>
+          <option *ngFor="let motorista of motoristas" [value]="motorista.id">
+            {{ motorista.nomeCompleto }}
+          </option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="status">Status:</label>
+        <select id="status" formControlName="status">
+          <option value="">Todos os Status</option>
+          <option *ngFor="let s of agendamentoStatusOptions" [value]="s">
+            {{ s }}
+          </option>
+        </select>
+      </div>
+      </form>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">Carregando agendamentos...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && agendamentos.length === 0" class="no-data-message">
+    Nenhum agendamento encontrado com os filtros aplicados.
+  </div>
+
+  <div *ngIf="agendamentos.length > 0" class="agendamentos-list">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Veículo</th>
+          <th>Motorista</th>
+          <th>Destino</th>
+          <th>Saída</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let agendamento of agendamentos">
+          <td>{{ agendamento.id }}</td>
+          <td>{{ agendamento.veiculo.modelo }} ({{ agendamento.veiculo.placa }})</td>
+          <td>{{ agendamento.motorista.nomeCompleto }}</td>
+          <td>{{ agendamento.destino }}</td>
+          <td>{{ agendamento.dataHoraSaida | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td><span class="status-badge status-{{ agendamento.status | lowercase }}">{{ agendamento.status }}</span></td>
+          <td>
+            <button class="action-button" (click)="getActionButton(agendamento.status)(agendamento.id)">
+              {{ getActionButtonText(agendamento.status) }}
+            </button>
+            <button *ngIf="agendamento.status !== 'PENDENTE' && agendamento.status !== 'EM_USO' && agendamento.status !== 'FINALIZADO'"
+        class="action-button secondary" (click)="visualizarDetalhesGenerico(agendamento.id)">
+  Ver Detalhes
+</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

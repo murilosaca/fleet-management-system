@@ -1,0 +1,21 @@
+@import  '../styles.scss'; // Importa suas variáveis e estilos globais
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+}
+
+.router-outlet-container {
+  flex: 1;
+  padding: $spacing-md;
+  background-color: $background-light;
+  // Margem superior para afastar do navbar se o navbar for fixo e não ocupar espaço
+  // margin-top: 60px; // Exemplo se navbar tiver 60px de altura e position: fixed
+}

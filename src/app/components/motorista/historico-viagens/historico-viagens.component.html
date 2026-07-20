@@ -1,0 +1,37 @@
+<div class="historico-viagens-container">
+  <h2>Meu Histórico de Viagens</h2>
+
+  <div *ngIf="loading" class="loading-message">Carregando histórico...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && historicoViagens.length === 0" class="no-data-message">
+    Você não possui viagens finalizadas no histórico.
+  </div>
+
+  <div *ngIf="historicoViagens.length > 0" class="historico-list">
+    <table>
+      <thead>
+        <tr>
+          <th>Veículo</th>
+          <th>Destino</th>
+          <th>Saída</th>
+          <th>Retorno</th>
+          <th>KM Inicial</th>
+          <th>KM Final</th>
+          <th>KM Percorrido</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let viagem of historicoViagens">
+          <td>{{ viagem.veiculo.modelo }} ({{ viagem.veiculo.placa }})</td>
+          <td>{{ viagem.destino }}</td>
+          <td>{{ viagem.dataHoraSaida | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ viagem.dataHoraRetorno | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ viagem.quilometragemInicial || 'N/A' }} km</td>
+          <td>{{ viagem.quilometragemFinal || 'N/A' }} km</td>
+          <td>{{ (viagem.quilometragemFinal && viagem.quilometragemInicial) ? (viagem.quilometragemFinal - viagem.quilometragemInicial) : 'N/A' }} km</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

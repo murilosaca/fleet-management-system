@@ -1,0 +1,28 @@
+<aside class="sidebar">
+  <nav>
+    <ul>
+      <li *ngIf="isMotorista">
+        <a routerLink="/motorista/dashboard" routerLinkActive="active-link">Dashboard Motorista</a>
+      </li>
+      <li *ngIf="isMotorista">
+        <a routerLink="/motorista/solicitar-ocorrencia" routerLinkActive="active-link">Solicitar Ocorrência</a>
+      </li>
+      <li *ngIf="isMotorista">
+        <a routerLink="/motorista/historico-viagens" routerLinkActive="active-link">Histórico de Viagens</a>
+      </li>
+
+      <li *ngIf="isAdmin">
+        <a routerLink="/admin/dashboard" routerLinkActive="active-link">Dashboard Administrador</a>
+      </li>
+      <li *ngIf="isAdmin">
+        <a routerLink="/admin/agendar-viagem" routerLinkActive="active-link">Agendar Nova Viagem</a>
+      </li>
+      <li *ngIf="isAdmin">
+        <a routerLink="/admin/gerenciar-veiculos" routerLinkActive="active-link">Gerenciar Veículos</a>
+      </li>
+      <li *ngIf="isAdmin">
+        <a routerLink="/admin/gerenciar-motoristas" routerLinkActive="active-link">Gerenciar Motoristas</a>
+      </li>
+      </ul>
+  </nav>
+</aside>

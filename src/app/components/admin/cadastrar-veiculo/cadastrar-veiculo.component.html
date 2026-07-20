@@ -1,0 +1,39 @@
+<div class="cadastrar-veiculo-container">
+  <h2>{{ isEditMode ? 'Editar Veículo' : 'Cadastrar Novo Veículo' }}</h2>
+
+  <div *ngIf="errorMessage && !loadingSubmit" class="error-message">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+
+  <form [formGroup]="veiculoForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="placa">Placa:</label>
+      <input type="text" id="placa" formControlName="placa" [mask]="isEditMode ? '' : 'SSS-0X00'" [dropSpecialCharacters]="false" placeholder="Ex: ABC-1234 ou ABC1D23">
+      <div *ngIf="veiculoForm.get('placa')?.invalid && (veiculoForm.get('placa')?.dirty || veiculoForm.get('placa')?.touched)" class="validation-error">
+        <div *ngIf="veiculoForm.get('placa')?.errors?.['required']">Placa é obrigatória.</div>
+        <div *ngIf="veiculoForm.get('placa')?.errors?.['pattern']">Formato de placa inválido. (Ex: ABC-1234 ou ABC1D23)</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group half-width">
+        <label for="marca">Marca:</label>
+        <input type="text" id="marca" formControlName="marca" placeholder="Ex: Toyota">
+        <div *ngIf="veiculoForm.get('marca')?.invalid && (veiculoForm.get('marca')?.dirty || veiculoForm.get('marca')?.touched)" class="validation-error">
+          Marca é obrigatória.
+        </div>
+      </div>
+      <div class="form-group half-width">
+        <label for="modelo">Modelo:</label>
+        <input type="text" id="modelo" formControlName="modelo" placeholder="Ex: Corolla">
+        <div *ngIf="veiculoForm.get('modelo')?.invalid && (veiculoForm.get('modelo')?.dirty || veiculoForm.get('modelo')?.touched)" class="validation-error">
+          Modelo é obrigatório.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group half-width">
+        <label for="tipo">Tipo:</label>
+        <select id="tipo" formControlName="tipo">
+          <option value="" disabled>Selecione o tipo</option>
+          <option *ngFor="let tipo of veiculoTipos" [value]="tipo">{{ tipo }}</option>

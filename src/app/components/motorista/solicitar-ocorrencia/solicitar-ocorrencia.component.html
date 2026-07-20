@@ -1,0 +1,34 @@
+<div class="solicitar-ocorrencia-container">
+  <h2>Solicitar Ocorrência com Veículo</h2>
+
+  <div *ngIf="loadingVehicles" class="loading-message">Carregando veículos...</div>
+  <div *ngIf="errorMessage && !loadingVehicles" class="error-message">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+
+  <form *ngIf="!loadingVehicles && !errorMessage" [formGroup]="ocorrenciaForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="veiculo">Veículo:</label>
+      <select id="veiculo" formControlName="veiculoId">
+        <option value="" disabled>Selecione um veículo</option>
+        <option *ngFor="let veiculo of veiculos" [value]="veiculo.id">
+          {{ veiculo.modelo }} ({{ veiculo.placa }})
+        </option>
+      </select>
+      <div *ngIf="ocorrenciaForm.get('veiculoId')?.invalid && (ocorrenciaForm.get('veiculoId')?.dirty || ocorrenciaForm.get('veiculoId')?.touched)" class="validation-error">
+        Veículo é obrigatório.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descricao">Descrição do Problema:</label>
+      <textarea id="descricao" formControlName="descricao" rows="5" placeholder="Descreva o problema em detalhes..."></textarea>
+      <div *ngIf="ocorrenciaForm.get('descricao')?.invalid && (ocorrenciaForm.get('descricao')?.dirty || ocorrenciaForm.get('descricao')?.touched)" class="validation-error">
+        A descrição é obrigatória.
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="ocorrenciaForm.invalid || loadingSubmit">
+      {{ loadingSubmit ? 'Enviando...' : 'Registrar Ocorrência' }}
+    </button>
+  </form>
+</div>

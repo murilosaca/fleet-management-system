@@ -1,0 +1,24 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Login</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" formControlName="email" placeholder="seuemail@exemplo.com">
+        <div *ngIf="loginForm.get('email')?.invalid && (loginForm.get('email')?.dirty || loginForm.get('email')?.touched)" class="error-message">
+          <div *ngIf="loginForm.get('email')?.errors?.['required']">E-mail é obrigatório.</div>
+          <div *ngIf="loginForm.get('email')?.errors?.['email']">E-mail inválido.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="senha">Senha:</label>
+        <input type="password" id="senha" formControlName="senha" placeholder="********">
+        <div *ngIf="loginForm.get('senha')?.invalid && (loginForm.get('senha')?.dirty || loginForm.get('senha')?.touched)" class="error-message">
+          <div *ngIf="loginForm.get('senha')?.errors?.['required']">Senha é obrigatória.</div>
+        </div>
+      </div>
+      <button type="submit" [disabled]="loginForm.invalid">Entrar</button>
+      <div *ngIf="errorMessage" class="error-message server-error">{{ errorMessage }}</div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="app-container">
+  <app-navbar *ngIf="showNavbarAndSidebar"></app-navbar>
+  <div class="main-content">
+    <app-sidebar *ngIf="showNavbarAndSidebar"></app-sidebar>
+    <div class="router-outlet-container">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

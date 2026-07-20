@@ -1,0 +1,269 @@
+/* src/styles.scss - Estilos globais e variáveis */
+
+// Cores Primárias
+$primary-color: #4A90E2; // Azul forte
+$secondary-color: #5BC0DE; // Azul claro/ciano
+$accent-color: #FFC107; // Amarelo vibrante
+
+// Cores de Sucesso, Aviso, Erro
+$success-color: #28a745; // Verde
+$warning-color: #ffc107; // Amarelo (mesmo do accent)
+$error-color: #dc3545; // Vermelho
+$info-color: #17a2b8; // Azul/ciano para informações
+
+// Cores de Texto
+$text-color-dark: #343a40; // Texto principal escuro
+$text-color-light: #6c757d; // Texto secundário/leve
+$text-color-white: #ffffff; // Texto branco
+
+// Cores de Fundo
+$background-light: #f8f9fa; // Fundo geral muito claro
+$background-medium: #e9ecef; // Fundo de seções/cards
+$background-dark: #343a40; // Fundo para elementos escuros (navbar, sidebar)
+
+// Sombras
+$shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+$shadow-medium: 0 6px 18px rgba(0, 0, 0, 0.12);
+
+// Bordas
+$border-radius-base: 8px;
+$border-radius-sm: 4px;
+$border-color-base: #dee2e6;
+
+// Espaçamento
+$spacing-sm: 10px;
+$spacing-md: 20px;
+$spacing-lg: 30px;
+
+/* Reset Básico para melhor consistência */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif; /* Sugestão: importe do Google Fonts */
+  line-height: 1.6;
+  color: $text-color-dark;
+  background-color: $background-light;
+}
+
+// Estilos para links padrão
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  &:hover {
+    color: darken($primary-color, 10%);
+  }
+}
+
+// Estilos globais para formulários
+.form-group {
+  margin-bottom: $spacing-md;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600; // Um pouco mais de peso
+    color: $text-color-dark;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  input[type="datetime-local"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 15px; // Um pouco mais de padding
+    border: 1px solid $border-color-base;
+    border-radius: $border-radius-sm;
+    font-size: 1em;
+    color: $text-color-dark;
+    background-color: $text-color-white;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &:focus {
+      border-color: $primary-color;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.2); // Sombra de foco mais nítida
+    }
+
+    &[readonly] {
+      background-color: $background-medium;
+      cursor: not-allowed;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .validation-error {
+    color: $error-color;
+    font-size: 0.85em;
+    margin-top: 5px;
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+  flex-wrap: wrap; // Garante responsividade
+
+  .form-group {
+    flex: 1; // Ocupa o espaço disponível
+    min-width: calc(50% - #{$spacing-sm}); // Para duas colunas
+    margin-bottom: 0; // Evita margin-bottom duplicado
+
+    &.small-width {
+      flex: 0.3;
+      min-width: 120px;
+    }
+    &.large-width {
+      flex: 0.7;
+      min-width: 250px;
+    }
+  }
+}
+
+// Estilos para botões genéricos (já aplicados em app.component.scss)
+// Mas reforçando com variáveis e novos estilos
+button {
+  background-color: $primary-color;
+  color: $text-color-white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: $border-radius-base; // Bordas mais arredondadas
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+  &:hover:not(:disabled) {
+    background-color: darken($primary-color, 10%);
+    transform: translateY(-2px); // Pequeno efeito de levantamento
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  &:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+  }
+
+  &.secondary {
+    background-color: $text-color-light; // Cor secundária para botões
+    &:hover:not(:disabled) {
+      background-color: darken($text-color-light, 10%);
+    }
+  }
+
+  &.danger {
+    background-color: $error-color;
+    &:hover:not(:disabled) {
+      background-color: darken($error-color, 10%);
+    }
+  }
+
+  &.success {
+    background-color: $success-color;
+    &:hover:not(:disabled) {
+      background-color: darken($success-color, 10%);
+    }
+  }
+}
+
+
+/* Estilos para tabelas globais */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: $spacing-md;
+
+  th, td {
+    padding: 15px; // Mais padding
+    text-align: left;
+    border-bottom: 1px solid $border-color-base;
+    white-space: nowrap;
+  }
+
+  th {
+    background-color: $background-medium;
+    font-weight: 600;
+    color: $text-color-dark;
+  }
+
+  tbody tr:hover {
+    background-color: lighten($background-medium, 3%);
+  }
+}
+
+/* Estilos para badges de status */
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px; // Mais arredondado (pill shape)
+  font-size: 0.8em;
+  font-weight: 700; // Mais bold
+  color: $text-color-white;
+  text-transform: uppercase;
+  min-width: 80px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  &.status-agendado { background-color: $primary-color; }
+  &.status-em_uso { background-color: $accent-color; color: $text-color-dark; } // Texto escuro no amarelo
+  &.status-finalizado { background-color: $success-color; }
+  &.status-pendente { background-color: $text-color-light; }
+  &.status-cancelado { background-color: $error-color; }
+
+  &.status-disponivel { background-color: $success-color; }
+  &.status-inativo { background-color: $text-color-light; }
+  &.status-em-manutencao { background-color: $warning-color; color: $text-color-dark; }
+
+  &.status-ativo { background-color: $success-color; }
+}
+
+// Mensagens de feedback globais (loading, error, success, no-data)
+.loading-message, .error-message, .success-message, .no-data-message {
+  text-align: center;
+  padding: $spacing-md;
+  border-radius: $border-radius-base;
+  margin-bottom: $spacing-md;
+  font-weight: 500;
+  border: 1px solid transparent; // Borda padrão para todas
+}
+
+.loading-message {
+  background-color: lighten($primary-color, 35%);
+  color: darken($primary-color, 20%);
+  border-color: lighten($primary-color, 25%);
+}
+
+.error-message {
+  background-color: lighten($error-color, 30%);
+  color: darken($error-color, 20%);
+  border-color: lighten($error-color, 20%);
+}
+
+.success-message {
+  background-color: lighten($success-color, 30%);
+  color: darken($success-color, 20%);
+  border-color: lighten($success-color, 20%);
+}
+
+.no-data-message {
+  background-color: $background-medium;
+  color: $text-color-light;
+  border-color: $border-color-base;
+}

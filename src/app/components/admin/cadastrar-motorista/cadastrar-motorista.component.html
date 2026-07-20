@@ -1,0 +1,146 @@
+<div class="cadastrar-motorista-container">
+  <h2>{{ isEditMode ? 'Editar Motorista' : 'Cadastrar Novo Motorista' }}</h2>
+
+  <div *ngIf="errorMessage && !loadingSubmit" class="error-message">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+
+  <form [formGroup]="motoristaForm" (ngSubmit)="onSubmit()">
+    <h3>Dados Pessoais</h3>
+    <div class="form-group">
+      <label for="nomeCompleto">Nome Completo:</label>
+      <input type="text" id="nomeCompleto" formControlName="nomeCompleto">
+      <div *ngIf="motoristaForm.get('nomeCompleto')?.invalid && (motoristaForm.get('nomeCompleto')?.dirty || motoristaForm.get('nomeCompleto')?.touched)" class="validation-error">
+        Nome completo é obrigatório.
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group half-width">
+        <label for="cpf">CPF:</label>
+        <input type="text" id="cpf" formControlName="cpf" mask="000.000.000-00">
+        <div *ngIf="motoristaForm.get('cpf')?.invalid && (motoristaForm.get('cpf')?.dirty || motoristaForm.get('cpf')?.touched)" class="validation-error">
+          <div *ngIf="motoristaForm.get('cpf')?.errors?.['required']">CPF é obrigatório.</div>
+          <div *ngIf="motoristaForm.get('cpf')?.errors?.['pattern']">CPF inválido. (Formato: 000.000.000-00)</div>
+        </div>
+      </div>
+      <div class="form-group half-width">
+        <label for="telefone">Telefone:</label>
+        <input type="text" id="telefone" formControlName="telefone" mask="(00) 00000-0000" [dropSpecialCharacters]="false" placeholder="(XX) XXXXX-XXXX">
+        <div *ngIf="motoristaForm.get('telefone')?.invalid && (motoristaForm.get('telefone')?.dirty || motoristaForm.get('telefone')?.touched)" class="validation-error">
+          <div *ngIf="motoristaForm.get('telefone')?.errors?.['required']">Telefone é obrigatório.</div>
+          <div *ngIf="motoristaForm.get('telefone')?.errors?.['pattern']">Formato de telefone inválido. (Ex: (00) 00000-0000)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group half-width">
+        <label for="cnh">CNH:</label>
+        <input type="text" id="cnh" formControlName="cnh" mask="00000000000">
+        <div *ngIf="motoristaForm.get('cnh')?.invalid && (motoristaForm.get('cnh')?.dirty || motoristaForm.get('cnh')?.touched)" class="validation-error">
+          <div *ngIf="motoristaForm.get('cnh')?.errors?.['required']">CNH é obrigatória.</div>
+          <div *ngIf="motoristaForm.get('cnh')?.errors?.['pattern']">CNH deve ter 11 dígitos.</div>
+        </div>
+      </div>
+      <div class="form-group half-width">
+        <label for="validadeCnh">Validade CNH:</label>
+        <input type="date" id="validadeCnh" formControlName="validadeCnh">
+        <div *ngIf="motoristaForm.get('validadeCnh')?.invalid && (motoristaForm.get('validadeCnh')?.dirty || motoristaForm.get('validadeCnh')?.touched)" class="validation-error">
+          Validade da CNH é obrigatória.
+        </div>
+      </div>
+    </div>
+
+    <h3>Dados de Acesso</h3>
+    <div class="form-group">
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" formControlName="email">
+      <div *ngIf="motoristaForm.get('email')?.invalid && (motoristaForm.get('email')?.dirty || motoristaForm.get('email')?.touched)" class="validation-error">
+        <div *ngIf="motoristaForm.get('email')?.errors?.['required']">E-mail é obrigatório.</div>
+        <div *ngIf="motoristaForm.get('email')?.errors?.['email']">E-mail inválido.</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group half-width">
+        <label for="senha">Senha:</label>
+        <input type="password" id="senha" formControlName="senha" [placeholder]="isEditMode ? 'Deixe em branco para manter a senha atual' : 'Defina a senha'">
+        <div *ngIf="motoristaForm.get('senha')?.invalid && (motoristaForm.get('senha')?.dirty || motoristaForm.get('senha')?.touched)" class="validation-error">
+          <div *ngIf="motoristaForm.get('senha')?.errors?.['required']">Senha é obrigatória para novo cadastro.</div>
+          <div *ngIf="motoristaForm.get('senha')?.errors?.['minlength']">Senha deve ter no mínimo 6 caracteres.</div>
+        </div>
+      </div>
+      <div class="form-group half-width">
+        <label for="confirmarSenha">Confirmar Senha:</label>
+        <input type="password" id="confirmarSenha" formControlName="confirmarSenha">
+        <div *ngIf="motoristaForm.get('confirmarSenha')?.invalid && (motoristaForm.get('confirmarSenha')?.dirty || motoristaForm.get('confirmarSenha')?.touched)" class="validation-error">
+          <div *ngIf="motoristaForm.get('confirmarSenha')?.errors?.['required']">Confirmação de senha é obrigatória para novo cadastro.</div>
+          <div *ngIf="motoristaForm.get('confirmarSenha')?.errors?.['senhasNaoConferem']">Senhas não conferem.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Endereço (ViaCEP)</h3>
+    <div formGroupName="endereco">
+      <div class="form-group">
+        <label for="cep">CEP:</label>
+        <input type="text" id="cep" formControlName="cep" mask="00000-000" (blur)="onCepChange()">
+        <div *ngIf="motoristaForm.get('endereco.cep')?.invalid && (motoristaForm.get('endereco.cep')?.dirty || motoristaForm.get('endereco.cep')?.touched)" class="validation-error">
+          <div *ngIf="motoristaForm.get('endereco.cep')?.errors?.['required']">CEP é obrigatório.</div>
+          <div *ngIf="motoristaForm.get('endereco.cep')?.errors?.['pattern']">Formato de CEP inválido (Ex: 00000-000).</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="logradouro">Logradouro:</label>
+        <input type="text" id="logradouro" formControlName="logradouro" readonly>
+        <div *ngIf="motoristaForm.get('endereco.logradouro')?.invalid && (motoristaForm.get('endereco.logradouro')?.dirty || motoristaForm.get('endereco.logradouro')?.touched)" class="validation-error">
+          Logradouro é obrigatório.
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group small-width">
+          <label for="numero">Número:</label>
+          <input type="text" id="numero" formControlName="numero">
+          <div *ngIf="motoristaForm.get('endereco.numero')?.invalid && (motoristaForm.get('endereco.numero')?.dirty || motoristaForm.get('endereco.numero')?.touched)" class="validation-error">
+            Número é obrigatório.
+          </div>
+        </div>
+        <div class="form-group large-width">
+          <label for="complemento">Complemento (Opcional):</label>
+          <input type="text" id="complemento" formControlName="complemento">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bairro">Bairro:</label>
+        <input type="text" id="bairro" formControlName="bairro" readonly>
+        <div *ngIf="motoristaForm.get('endereco.bairro')?.invalid && (motoristaForm.get('endereco.bairro')?.dirty || motoristaForm.get('endereco.bairro')?.touched)" class="validation-error">
+          Bairro é obrigatório.
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half-width">
+          <label for="localidade">Cidade:</label>
+          <input type="text" id="localidade" formControlName="localidade" readonly>
+          <div *ngIf="motoristaForm.get('endereco.localidade')?.invalid && (motoristaForm.get('endereco.localidade')?.dirty || motoristaForm.get('endereco.localidade')?.touched)" class="validation-error">
+            Cidade é obrigatória.
+          </div>
+        </div>
+        <div class="form-group half-width">
+          <label for="uf">Estado (UF):</label>
+          <input type="text" id="uf" formControlName="uf" readonly>
+          <div *ngIf="motoristaForm.get('endereco.uf')?.invalid && (motoristaForm.get('endereco.uf')?.dirty || motoristaForm.get('endereco.uf')?.touched)" class="validation-error">
+            Estado é obrigatório.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="motoristaForm.invalid || loadingSubmit">
+      {{ loadingSubmit ? 'Salvando...' : (isEditMode ? 'Atualizar Motorista' : 'Cadastrar Motorista') }}
+    </button>
+  </form>
+</div>

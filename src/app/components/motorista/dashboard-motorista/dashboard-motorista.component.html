@@ -1,0 +1,37 @@
+<div class="dashboard-motorista-container">
+  <h2>Meus Agendamentos de Viagem</h2>
+
+  <div *ngIf="loading" class="loading-message">Carregando agendamentos...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && agendamentos.length === 0" class="no-data-message">
+    Você não possui agendamentos atribuídos no momento.
+  </div>
+
+  <div *ngIf="agendamentos.length > 0" class="agendamentos-list">
+    <table>
+      <thead>
+        <tr>
+          <th>Data/Hora Início</th>
+          <th>Veículo</th>
+          <th>Destino</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let agendamento of agendamentos">
+          <td>{{ agendamento.dataHoraSaida | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ agendamento.veiculo.modelo }} ({{ agendamento.veiculo.placa }})</td>
+          <td>{{ agendamento.destino }}</td>
+          <td><span class="status-badge status-{{ agendamento.status | lowercase }}">{{ agendamento.status }}</span></td>
+          <td>
+            <button class="action-button" (click)="getActionButton(agendamento.status)(agendamento.id)">
+              {{ getActionButtonText(agendamento.status) }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

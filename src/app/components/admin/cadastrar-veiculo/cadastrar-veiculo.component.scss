@@ -1,0 +1,46 @@
+@import '../../../../styles.scss';
+
+.cadastrar-veiculo-container {
+  padding: $spacing-md;
+  background-color: $text-color-white;
+  border-radius: $border-radius-base;
+  box-shadow: $shadow-light;
+  max-width: 750px;
+  margin: $spacing-md auto;
+
+  h2 {
+    color: $primary-color;
+    margin-bottom: $spacing-lg;
+    text-align: center;
+    font-size: 2em;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin-top: $spacing-lg;
+    margin-bottom: $spacing-md;
+    color: $primary-color;
+    border-bottom: 2px solid lighten($primary-color, 30%);
+    padding-bottom: 8px;
+    font-size: 1.3em;
+    font-weight: 600;
+  }
+
+  .form-group {
+    label {
+      color: $text-color-dark;
+    }
+
+    input, select {
+      padding: 12px 15px;
+      border-radius: $border-radius-sm;
+    }
+  }
+
+  button[type="submit"] {
+    @extend button;
+    padding: 15px;
+    font-size: 1.1em;
+    border-radius: $border-radius-base;
+  }
+}

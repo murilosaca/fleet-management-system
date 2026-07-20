@@ -1,0 +1,60 @@
+@import '../../../../styles.scss';
+
+.dashboard-motorista-container {
+  padding: $spacing-md;
+  background-color: $background-light;
+
+  h2 {
+    color: $primary-color; // Título com cor primária
+    margin-bottom: $spacing-lg;
+    text-align: center;
+    font-size: 2em;
+    font-weight: 700;
+  }
+
+  .agendamentos-list {
+    background-color: $text-color-white;
+    padding: $spacing-md;
+    border-radius: $border-radius-base;
+    box-shadow: $shadow-light;
+    overflow-x: auto;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid $border-color-base;
+        white-space: nowrap;
+      }
+
+      th {
+        background-color: lighten($background-medium, 2%); // Tom mais claro
+        font-weight: 600;
+        color: $text-color-dark;
+      }
+
+      tbody tr:hover {
+        background-color: lighten($background-medium, 5%);
+      }
+
+      .status-badge {
+        // Já definido em styles.scss e é importado aqui
+      }
+
+      .action-button {
+        @extend button; // Herda estilos do botão base
+        padding: 8px 12px;
+        font-size: 0.9em;
+        border-radius: $border-radius-sm; // Botões da tabela um pouco menores
+        box-shadow: none; // Sem sombra para estes botões
+
+        &:hover {
+          transform: none; // Sem efeito de levantamento para estes
+        }
+      }
+    }
+  }
+}

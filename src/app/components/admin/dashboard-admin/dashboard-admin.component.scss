@@ -1,0 +1,79 @@
+@import '../../../../styles.scss';
+
+.dashboard-admin-container {
+  padding: $spacing-md;
+  background-color: $background-light;
+
+  h2 {
+    color: $primary-color;
+    margin-bottom: $spacing-lg;
+    text-align: center;
+    font-size: 2em;
+    font-weight: 700;
+  }
+
+  .filters-container {
+    background-color: $text-color-white; // Fundo branco para os filtros
+    padding: $spacing-md;
+    border-radius: $border-radius-base;
+    margin-bottom: $spacing-lg;
+    box-shadow: $shadow-light;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); // Colunas adaptáveis
+    gap: $spacing-md;
+
+    .form-group {
+      margin-bottom: 0; // Removido margin-bottom padrão aqui
+
+      label {
+        color: $text-color-dark;
+      }
+
+      input[type="date"], select {
+        padding: 10px 12px; // Um pouco mais de padding
+        border-radius: $border-radius-sm;
+      }
+    }
+  }
+
+  .agendamentos-list {
+    background-color: $text-color-white;
+    padding: $spacing-md;
+    border-radius: $border-radius-base;
+    box-shadow: $shadow-light;
+    overflow-x: auto;
+
+    table {
+      th, td {
+        padding: 15px;
+      }
+
+      th {
+        background-color: lighten($background-medium, 2%);
+      }
+
+      .status-badge {
+        // Já definido em styles.scss e é importado aqui
+      }
+
+      .action-button {
+        @extend button; // Herda estilos do botão base
+        padding: 8px 12px;
+        font-size: 0.9em;
+        border-radius: $border-radius-sm;
+        box-shadow: none;
+
+        &:hover {
+          transform: none;
+        }
+
+        &.secondary {
+          background-color: $info-color; // Azul mais suave para "Ver Detalhes"
+          &:hover {
+            background-color: darken($info-color, 10%);
+          }
+        }
+      }
+    }
+  }
+}
