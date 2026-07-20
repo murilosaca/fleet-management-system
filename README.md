@@ -1,5 +1,63 @@
 # SistemaGestaoFrotas
 
+Fleet Management System
+
+A web application (Angular) for managing a vehicle fleet, with separate flows for administrators and drivers.
+
+Features
+
+Admin
+
+
+Dashboard overview
+Register and manage drivers
+Register and manage vehicles
+Schedule trips
+
+
+Driver
+
+
+Personal dashboard
+View trip history
+Report incidents/occurrences
+
+
+Shared
+
+
+Login / authentication (JWT-based, via AuthService + HTTP interceptor)
+Address lookup via ViaCEP integration
+
+
+Tech Stack
+
+
+Angular 17
+TypeScript
+SCSS
+RxJS
+
+
+How to Run
+
+bashnpm install
+ng serve
+
+Then open http://localhost:4200/.
+
+
+This front end expects a backend API at http://localhost:8080/api (see auth.service.ts) — update the API URL to match your backend setup.
+
+
+
+Project Structure
+
+src/app/
+├── components/admin/       # Admin screens (dashboard, vehicles, drivers, trips)
+├── components/motorista/   # Driver screens (dashboard, history, incidents)
+├── components/login/       # Login screen
+└── services/                # Auth, vehicles, drivers, trips, incidents, ViaCEP
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
 
 ## Development server
